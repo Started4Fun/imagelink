@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S반 기숙사 : 이미지 출력 코드</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+
+*{box-sizing:border-box}
+body{margin:0;background:#0a0e1a;color:#c8d6e8;font:15px/1.7 system-ui,sans-serif;word-break:keep-all;color-scheme:dark}
+.page-wrap{max-width:850px;margin:auto;padding:32px 18px}
+.header-top,.academy-badge,.row{display:flex;align-items:center;gap:12px}
+.header-top{justify-content:space-between;border-bottom:1px solid #284467;padding-bottom:18px}
+.header-top,.header-sub,b{font:13px/1.4 'Share Tech Mono',monospace;color:#95aecc}
+.badge-icon{font-size:32px}.doc-meta{text-align:right}
+em,.badge-icon,.doc-meta span,strong{color:#e6c35d;font-style:normal}
+.header-title{font:900 clamp(22px,5vw,36px) 'Noto Serif KR',serif;color:white;margin:26px 0 6px}
+.header-sub{letter-spacing:1px}
+section{margin:24px 0;background:#111b2f;border:1px solid #284467;border-top:3px solid #427ee2;padding:20px}
+.row>div{flex:1;min-width:0}
+img{width:32%;aspect-ratio:1;object-fit:contain;background:#0a0e1a}
+select,button,textarea{font:inherit;color:white;background:#101a2c;border:1px solid #345277;border-radius:5px;padding:9px;cursor:pointer}
+select,textarea,#copy{display:block;width:100%;margin:5px 0 12px}
+textarea{font:14px/1.6 monospace;cursor:text;word-break:break-all;background:#080e19;color:#b9dcff;resize:none}
+#copy{background:#245cca;font-weight:bold;margin-bottom:0}
+h2{color:white;font-size:18px;margin:28px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px}
+#faces{grid-template-columns:repeat(2,1fr)}
+.grid button{text-align:left;font-size:14px;display:flex;gap:9px;align-items:center}
+button:hover,button[aria-pressed=true]{border-color:#e6c35d;background:#283249}
+button[aria-pressed=true] b{color:#ffdb76}
+a{color:#97c3ff;display:inline-block;margin-top:30px}
+@media(max-width:560px){.doc-meta,.header-sub{display:none}.page-wrap{padding:20px 12px}section{padding:12px}.row{gap:8px}select{font-size:14px;padding:7px 2px}.grid button{padding:8px;font-size:13px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><div class="page-wrap">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-top">
+      <div class="academy-badge">
+        <div class="badge-icon">⚔</div>
+        <div class="badge-text">
+          HUNTER TRAINING ACADEMY<br>
+          DEPARTMENT OF DORMITORY ADMINISTRATION
+        </div>
+      </div>
+      <div class="doc-meta">
+        DOCUMENT CLASS: <span>PUBLIC</span><br>
+        FILE NO: <span>HTA-DORM-S-0002</span><br>
+        STATUS: <span>REFERENCE</span>
+      </div>
+    </div>
+    <div class="header-title">S반 기숙사 <em>이미지 출력 코드</em></div>
+    <div class="header-sub">HUNTER ACADEMY · S-RANK DORMITORY · IMAGE CODE REFERENCE</div>
+  </div>
+
+  
+<section id="editor">
+<div class="row"><img id="preview" alt="이미지 미리보기"><div>
+<label>캐릭터<select id="person"></select></label>
+<label>표정 · 동작<select id="face"></select></label>
+</div></div>
+<textarea id="code" aria-label="마크다운 이미지 코드" readonly rows="2"></textarea>
+<button id="copy" aria-live="polite">이미지 코드 복사</button>
+</section>
+답변 수정 화면에서 해당 대사 바로 위의 이미지 코드를 복사한 내용으로 교체하고 저장해 주세요. 이미지가 빠졌다면 대사 위에 한 줄로 붙여 넣으세요.
+<h2>유나가 말하는데 예지가 보인다면?</h2>
+정유나 대사 위의 <strong>/G/19.webp</strong>를 <strong>/I/19.webp</strong>로 바꿔 주세요. 유나는 영문 대문자 I(아이)예요. 표정 번호는 그대로 두고, 문예지 대사 위의 /G/도 유지해 주세요.
+<h2>캐릭터 코드</h2>
+<div class="grid" id="people"></div>
+<h2>표정 · 동작 번호</h2>
+번호를 누르면 위에서 선택한 캐릭터의 이미지와 코드를 확인할 수 있어요. 직접 입력할 때는 05처럼 두 자리를 쓰고 [] 안은 비워 두세요.
+<p class="grid" id="faces"></p>
+<a href="clean.html">← S반 기숙사 임시 배정 현황</a>
+</div>
+<script>
+const $=id=>document.getElementById(id)
+function update(){
+ const url='https://itimg.kr/4481/008sss/'+$('person').value+'/'+$('face').value+'.webp'
+ $('preview').src=url
+ $('code').value='![]('+url+')'
+ $('copy').textContent='이미지 코드 복사'
+ for(const id of ['person','face']){
+  for(const b of document.querySelectorAll('[data-for="'+id+'"]')) b.setAttribute('aria-pressed',b.value===$(id).value)
+ }
+}
+function setup(id,grid,items,initial){
+ for(const [key,name] of items){
+  $(id).add(new Option(key+' · '+name,key))
+  const b=document.createElement('button')
+  b.value=key
+  b.dataset.for=id
+  b.innerHTML='<b>'+key+'</b>'+name
+  b.onclick=()=>{$(id).value=key;update();$('editor').scrollIntoView({block:'center'})}
+  $(grid).append(b)
+ }
+ $(id).value=initial
+ $(id).onchange=update
+}
+setup('person','people',[["A", "오다은"], ["B", "강하린"], ["C", "윤서진"], ["D", "이수연"], ["E", "카렌"], ["F", "차하은"], ["G", "문예지"], ["H", "심나율"], ["I", "정유나"], ["J", "백시은"], ["K", "노아름"], ["L", "박지현"], ["M", "한세아"]],'I')
+setup('face','faces',[["01", "환하게 웃기"], ["02", "입을 가리고 웃기"], ["03", "크게 웃기"], ["04", "옅은 미소"], ["05", "수줍어하기"], ["06", "한쪽 입꼬리 올리기"], ["07", "거만하게 내려다보기"], ["08", "눈을 가늘게 뜨고 냉소하기"], ["09", "턱을 괴고 짓궂게 웃기"], ["10", "한쪽 눈썹을 치켜올리며 비웃기"], ["11", "울먹이기"], ["12", "조용히 눈물 흘리기"], ["13", "엉엉 울기"], ["14", "눈물을 닦으며 울음 참기"], ["15", "기쁨의 눈물"], ["16", "미간을 찌푸리고 노려보기"], ["17", "볼을 부풀리고 토라지기"], ["18", "격분하기"], ["19", "차갑고 엄숙한 표정"], ["20", "이를 악물고 화 참기"], ["21", "두통으로 이마 짚기"], ["22", "상처를 감싸 쥐고 괴로워하기"], ["23", "입술을 깨물고 통증 참기"], ["24", "갑작스러운 극심한 통증"], ["25", "열이 나서 어지러워하기"], ["26", "윙크하며 브이"], ["27", "윙크하며 손키스"], ["28", "손가락 총"], ["29", "쉿 하는 동작"], ["30", "손으로 하트 만들기"], ["31", "반갑게 손 흔들기"], ["32", "놀라서 입 벌리기"], ["33", "당황해서 눈동자가 흔들리기"], ["34", "의아해서 고개 갸웃하기"], ["35", "힘차게 고개 끄덕이기"], ["36", "세차게 고개 젓기"], ["37", "가슴을 쓸어내리며 안도하기"], ["38", "피곤해서 하품하기"], ["39", "멍하니 허공 바라보기"], ["40", "강아지 같은 눈으로 애원하기"], ["41", "턱을 괴고 기대하기"], ["42", "난감해서 이마 짚기"], ["43", "머리를 긁적이며 어색해하기"], ["44", "볼 가득 우물거리기"], ["45", "풀이 죽어 고개 숙이기"], ["46", "주먹을 쥐고 응원하기"], ["47", "뒤로 물러서며 경계하기"], ["48", "너무 부끄러워 얼굴 가리기"], ["49", "팔짱을 끼고 깊이 생각하기"], ["50", "놀라서 그대로 굳기"]],'19')
+update()
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('code').value);$('copy').textContent='복사했어요 ✓'}
+ catch{$('code').select();$('copy').textContent='선택된 코드를 직접 복사해 주세요'}
+}
+</script></body></html>
