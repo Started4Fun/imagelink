@@ -101,7 +101,7 @@ const notice = byId('notice')
 
 function update() {
   const path = fields.map(id => byId(id).value).join('/')
-  const url = 'https://itimg.kr/4481/crk/003potion/' + path + '.webp'
+  const url = 'https://itimg.kr/4481/crk/potion/' + path + '.webp'
   preview.alt = fields.map(id => byId(id).selectedOptions[0].text).join(' · ')
   notice.textContent = '이미지를 불러오는 중…'
   preview.src = url
