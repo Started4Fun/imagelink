@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>던전 앞 포션가게 · 이미지 출력 코드</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff6df;background:radial-gradient(ellipse at top,#154940,transparent 650px),#081f20;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;color-scheme:dark}
+main{max-width:900px;margin:auto;padding:36px 20px 70px}
+header{display:flex;align-items:center;gap:20px;padding-bottom:24px}
+svg{width:72px;flex:none;color:#f4cf86}
+small,b,summary{color:#f3ce86}
+small{font:bold 12px monospace;letter-spacing:2px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(24px,4vw,38px)/1.45 Georgia,serif;margin:5px 0}
+p{color:#bdd5cb;font-size:15px}
+article{display:grid;grid-template-columns:42% 1fr;gap:24px;padding:20px;background:#102e2c;border:1px solid #8a8058;border-radius:20px;align-items:center}
+figure{margin:0;position:relative;background:#0a201f;aspect-ratio:13/19;border-radius:12px;overflow:hidden}
+img{width:100%;height:100%;display:block}
+#notice{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;background:#102624;color:#ffe0a2}
+#notice:empty{display:none}
+.controls{min-width:0}
+button,select,textarea{border:1px solid #466963;border-radius:9px;background:#173c38;color:inherit;font:inherit;width:100%;padding:10px;cursor:pointer}
+select{margin:4px 0 12px}
+label{color:#ffdf9f;font-size:14px}
+select{font-size:16px;color:white}
+textarea{display:block;resize:none;cursor:text;word-break:break-all;font:14px/1.5 monospace;color:#bce6d3;background:#091f1e;margin:6px 0 12px}
+#copy{background:#ffdb91;color:#18352e;font-weight:bold;min-height:50px}
+#copy:hover{background:#ffecbd}
+section{margin-top:30px}
+h2{font-size:20px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{display:flex;text-align:left;gap:9px;align-items:center;font-size:15px}
+b{font:14px monospace}
+.grid button:hover,.grid [aria-pressed=true]{background:#285a4b;border-color:#efce86}
+.grid [aria-pressed=true]{box-shadow:inset 0 0 0 1px #efce86;color:#fff3c5;font-weight:bold}
+details{margin-top:20px;padding:14px 0;border-block:1px solid #365753}
+summary{cursor:pointer}
+details p{margin:10px 0}
+code{color:#ffd591}
+footer{margin-top:28px;text-align:center}
+a{color:#f4d193;text-underline-offset:5px}
+@media(max-width:720px){
+main{padding:20px 12px 48px}header{gap:10px;padding-bottom:16px}svg{width:44px}
+article{grid-template-columns:46% 1fr;gap:12px;padding:12px}
+.controls{display:contents}.fields{min-width:0}.output{grid-column:1/-1}
+select{padding:8px 3px;margin:2px 0 6px;font-size:14px}
+.grid{grid-template-columns:repeat(3,1fr);gap:6px}
+.grid button{font-size:14px;gap:5px;padding:10px 5px;justify-content:center}
+#personList,#faceList{grid-template-columns:repeat(2,1fr)}
+#personList button{justify-content:start;padding-left:12px}
+p{font-size:14px}small{letter-spacing:1px}
+}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,1fr)}header svg{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+<path d="M29 10h22v14H29zM31 24v14a29 29 0 1 0 18 0V24"/>
+<path fill="#57b69b" stroke="none" d="M16 61q11-7 24 0t24 0a24 24 0 1 1-48 0"/>
+<path d="M23 24h34M62 8v16m-8-8h16M10 32h12m-6-6v12"/>
+<circle cx="32" cy="69" r="3"/>
+</svg>
+<div><small>던전 앞 포션가게  /  모험가 명부</small>
+<h1>이미지 출력 코드</h1>
+<p>장소와 손님, 표정을 고르면 대사에 넣을 이미지가 바뀝니다.</p></div>
+</header>
+<article id="editor" aria-label="이미지 코드 만들기">
+<figure><img id="preview" alt=""><div id="notice" role="status"></div></figure>
+<div class="controls">
+<div class="fields">
+<label>장소<select id="place"></select></label>
+<label>모험가<select id="person"></select></label>
+<label>표정<select id="face"></select></label>
+</div>
+<div class="output">
+<label>마크다운 이미지 코드<textarea id="code" rows="3" readonly spellcheck="false"></textarea></label>
+<button id="copy" aria-live="polite">이미지 코드 복사</button>
+</div></div>
+</article>
+<details open>
+<summary>대사에 다른 손님이 보이나요?</summary>
+<p>위에서 올바른 이미지를 고르고 코드를 복사하세요. 답변 수정 화면에서 해당 대사 바로 위의 이미지 코드를 교체한 뒤 저장하세요. 이미지가 빠졌다면 대사 위에 한 줄로 붙여 넣으세요.</p>
+<p>예를 들어 <code>01/03/06.webp</code>는 포션가게에서 수줍어하는 이리스입니다. 같은 표정의 레나로 바꾸려면 가운데 번호만 바꿔 <code>01/01/06.webp</code>로 쓰세요.</p>
+</details>
+<section><h2>장소</h2><div class="grid" id="placeList"></div></section>
+<section><h2>모험가 20명</h2><div class="grid" id="personList"></div></section>
+<section><h2>표정 10종</h2><div class="grid" id="faceList"></div></section>
+<footer><a href="#editor">선택한 이미지와 코드 보기 ↑</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const fields = ['place','person','face']
+const code = byId('code')
+const copy = byId('copy')
+const preview = byId('preview')
+const notice = byId('notice')
+
+function update() {
+  const path = fields.map(id => byId(id).value).join('/')
+  const url = 'https://itimg.kr/4481/crk/003potion/' + path + '.webp'
+  preview.alt = fields.map(id => byId(id).selectedOptions[0].text).join(' · ')
+  notice.textContent = '이미지를 불러오는 중…'
+  preview.src = url
+  code.value = '![](' + url + ')'
+  copy.textContent = '이미지 코드 복사'
+  for (const id of fields) {
+    for (const button of byId(id+'List').children) {
+      button.setAttribute('aria-pressed', button.value === byId(id).value)
+    }
+  }
+}
+
+function setup(id, labels, start, initial) {
+  const select = byId(id)
+  labels.forEach((label, index) => {
+    const number = String(index + start).padStart(2,'0')
+    select.add(new Option(number + '  ' + label, number))
+    const button = document.createElement('button')
+    button.value = number
+    const badge = document.createElement('b')
+    badge.textContent = number
+    button.append(badge, label)
+    button.onclick = () => {
+      select.value = number
+      update()
+    }
+    byId(id+'List').append(button)
+  })
+  select.value = initial
+  select.onchange = update
+}
+
+preview.onload = () => { notice.textContent = '' }
+preview.onerror = () => { notice.textContent = '미리보기를 불러오지 못했어요. 코드는 복사할 수 있어요.' }
+setup('place', ['포션가게','마을','숲속','던전','첫 등장 카드'], 1, '01')
+setup('person', ['레나','브리사','이리스','발레리아','미나엘','토르벤나','실비','카산드라','노엘라','아스트리드',
+  '로미','베로니카','탈리아','에니드','코델','루카나','시그리드','피피','로자문드','제이다'], 1, '03')
+setup('face', ['기본','밝게 웃음','삐짐','화냄','울음','장난 · 도발','수줍음','놀람 · 당황','진지함','피곤함'], 0, '06')
+update()
+copy.onclick = async () => {
+  const value = code.value
+  try {
+    await navigator.clipboard.writeText(value)
+    if (value === code.value) copy.textContent = '복사했어요 ✓'
+  } catch {
+    code.focus()
+    code.select()
+    copy.textContent = '선택한 코드를 직접 복사해 주세요'
+  }
+}
+</script>
+</body>
+</html>
