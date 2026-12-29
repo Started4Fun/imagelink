@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오빠는 또 몰랐다 · 이미지 코드</title>
+<meta name="description" content="장소와 인물, 표정을 고르면 크랙에 붙여 넣을 이미지 코드가 나옵니다.">
+<meta property="og:title" content="오빠는 또 몰랐다 · 이미지 코드">
+<meta property="og:description" content="장소와 인물, 표정을 고르면 크랙에 붙여 넣을 이미지 코드가 나옵니다.">
+<meta property="og:image" content="https://started4fun.github.io/imagelink/pages/261230_oppa2/thumb.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 80% 460px at 50% 0,#43305f,#0000),#161229;color:#f6f3ff;font:16px/1.55 system-ui,"Malgun Gothic",sans-serif;color-scheme:dark;word-break:keep-all}
+main{max-width:1080px;margin:auto;padding:22px 20px 60px}header{text-align:center;margin-bottom:20px}header img{width:min(330px,72vw);height:auto}h1{font-size:19px;margin:6px 0 2px}header p{margin:0;color:#cbc3e6;font-size:15px}a{color:#ffd98a;text-underline-offset:4px}
+#top{display:grid;grid-template-columns:minmax(260px,390px) 1fr;gap:28px;align-items:start}#left{position:sticky;top:14px}
+figure{margin:0;position:relative;aspect-ratio:4/5;background:#0e0b1c;border-radius:16px;overflow:hidden}figure img{width:100%;height:100%;display:block}#note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#0e0b1ccc}#note:empty{display:none}
+#cap{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:9px 0;color:#d9d2f2}
+textarea{width:100%;height:78px;resize:none;background:#0e0b1c;color:#ffe9bd;border:1px solid #4b4170;border-radius:10px;padding:10px;font:13px/1.45 ui-monospace,Consolas,monospace;word-break:break-all}
+button{font:inherit;color:inherit;background:#2a2348;border:1px solid #4b4170;border-radius:10px;cursor:pointer;padding:9px 8px;min-height:44px}button:hover{border-color:#a99bdc}button[aria-pressed=true]{background:#5b3f1f;border-color:#ffd06a;color:#fff}button:disabled{opacity:.38;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}.row{display:flex;gap:8px;margin-top:6px}.row button{flex:1}#copy{flex:2;background:#ffcf62;border-color:#ffcf62;color:#2a1a05;font-weight:700}#msg{min-height:24px;font-size:14px;color:#ffe3a0;margin-top:4px}
+h2{font-size:17px;margin:22px 0 9px;color:#ffe3a0}h2:first-child{margin-top:0}.g{display:grid;gap:8px}#c{grid-template-columns:repeat(4,1fr)}#e{grid-template-columns:repeat(5,1fr)}#b{grid-template-columns:repeat(5,1fr)}
+#c button{padding:6px;font-size:14px}#c i,#b i{display:block;width:100%;border-radius:7px;margin-bottom:4px;background-repeat:no-repeat}#c i{aspect-ratio:1;background-image:url(cast.webp);background-size:700% 100%}#c button:first-child i{background:#0e0b1c}#b button{padding:5px;font-size:13px;line-height:1.35}#b i{aspect-ratio:4/3;background-image:url(places.webp);background-size:700% 500%}#e button{font-size:14px;padding:6px 2px}b{color:#ffd98a;font-weight:600;margin-right:3px}
+details{margin-top:28px;border-block:1px solid #40375f;padding:14px 0}summary{cursor:pointer;color:#ffe3a0}footer{text-align:center;color:#a79fc6;font-size:14px;margin-top:26px}
+@media(max-width:760px){main{padding:16px 13px 40px}#top{grid-template-columns:1fr;gap:20px}#left{position:static}figure{max-width:340px;margin:auto}#b{grid-template-columns:repeat(3,1fr)}#e{grid-template-columns:repeat(3,1fr)}.row{position:fixed;inset:auto 0 0;z-index:3;margin:0;padding:9px 13px calc(9px + env(safe-area-inset-bottom));background:#161229f2;border-top:1px solid #4b4170}main{padding-bottom:90px}}
+</style>
+<main><header><img src="logo.webp" alt="오빠는 또 몰랐다" width="640" height="370"><h1>이미지 코드 출력기</h1><p>장소, 인물, 표정을 고르고 코드를 복사해 크랙 대사 사이에 붙여 넣으세요. <a href="intro.html">작품 소개 보기</a></p></header>
+<div id="top"><div id="left"><figure><img id="pv" alt=""><div id="note" role="status"></div></figure><div id="cap"><strong id="name"></strong><a id="open" target="_blank" rel="noopener">크게 보기</a></div>
+<textarea id="code" readonly spellcheck="false" aria-label="이미지 코드"></textarea><div class="row"><button id="copy">코드 복사</button><button id="url">주소만</button></div><div id="msg" role="status"></div></div>
+<div><h2>인물</h2><div class="g" id="c"></div><h2>표정</h2><div class="g" id="e"></div><h2>장소 35곳</h2><div class="g" id="b"></div></div></div>
+<details><summary>채팅에 엉뚱한 배경이나 인물이 나왔나요?</summary><p>그 대사를 수정해서 원래 있던 이미지 줄을 지우고, 여기서 복사한 코드를 앞뒤가 빈 한 줄로 넣으세요. 다음 장면부터 봇이 그 배경을 이어 가기 쉬워집니다.</p></details>
+<footer>오빠는 또 몰랐다 · 재미로시작한</footer></main>
+<script>
+const BASE="https://itimg.kr/4481/crk/oppa/scene.worker.js?",L={b:["거실파티낮", "거실파티밤", "부엌낮", "부엌새벽", "오빠방", "지흔방", "안방", "욕실앞", "베란다낮", "베란다밤", "현관", "아파트복도", "놀이터밤", "편의점안", "편의점앞밤", "골목낮", "골목밤", "하천노을", "카페", "PC방", "노래방", "마트", "분식집", "영화관", "버스정류장", "새해불꽃놀이", "해돋이바다", "실내낮", "실내밤", "거리낮", "거리밤", "눈오는거리", "평소거실", "밝은분위기", "어두운분위기"],c:["배경만",...["맹지흔", "박나은", "최유진", "정하린", "최서아", "서라온", "문지안"]],e:["미소", "활짝웃음", "의미심장", "메롱", "울먹", "뾰로통", "정색", "놀람", "당황", "얼굴감싸기"]},S={b:0,c:1,e:0};
+const z=n=>String(n).padStart(2,"0"),$=i=>document.getElementById(i);let url="",seq=0,timer,tc;
+for(const k of ["c","e","b"])L[k].forEach((t,i)=>{const n=document.createElement("button");
+if(k!=="e"){const p=document.createElement("i");if(k==="b")p.style.backgroundPosition=(i%7)/6*100+"% "+Math.floor(i/7)/4*100+"%";else if(i)p.style.backgroundPosition=(i-1)/6*100+"% 0";n.append(p)}
+const m=document.createElement("b");m.textContent=z(i);n.append(m,t);n.onclick=()=>{S[k]=i;draw()};$(k).append(n)});
+function draw(){
+for(const k in L)[...$(k).children].forEach((n,i)=>{n.setAttribute("aria-pressed",S[k]===i&&(k!=="e"||S.c>0));if(k==="e")n.disabled=!S.c});
+const next=BASE+"b="+z(S.b)+"&c="+z(S.c)+(S.c?"&e="+z(S.e):"");if(next===url)return;url=next;
+const label=[L.b[S.b],...(S.c?[L.c[S.c],L.e[S.e]]:[])].join(" · ");$("code").value="![]("+url+")";$("open").href=url;$("name").textContent=label;$("msg").textContent="";
+const my=++seq;clearTimeout(timer);$("note").textContent="장면을 불러오는 중…";timer=setTimeout(()=>{const im=new Image();im.id="pv";im.alt=label;im.onload=()=>{if(my===seq){$("pv").replaceWith(im);$("note").textContent=""}};im.onerror=()=>{if(my===seq)$("note").textContent="장면을 불러오지 못했어요. 잠시 뒤 다시 골라 주세요."};im.src=url},120)}
+async function copy(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch{}a.remove()}
+if(ok){$("copy").textContent="복사했어요";clearTimeout(tc);tc=setTimeout(()=>$("copy").textContent="코드 복사",1400)}$("msg").textContent=ok?"복사했어요.":"복사가 막혔어요. 코드를 길게 눌러 직접 복사해 주세요.";if(!ok)$("code").select()}
+$("copy").onclick=()=>copy($("code").value);$("url").onclick=()=>copy(url);$("code").onclick=()=>$("code").select();draw();
+</script>
+</html>
