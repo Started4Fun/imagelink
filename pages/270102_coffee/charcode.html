@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커피 산댔더니 풀메하고 온 선배 · 이미지 코드</title>
+<meta name="description" content="모습과 표정, 장소를 고르면 크랙에 붙여 넣을 이미지 코드가 나옵니다.">
+<meta property="og:title" content="커피 산댔더니 풀메하고 온 선배 · 이미지 코드">
+<meta property="og:description" content="모습과 표정, 장소를 고르면 크랙에 붙여 넣을 이미지 코드가 나옵니다.">
+<meta property="og:image" content="https://started4fun.github.io/imagelink/pages/270102_coffee/thumb.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2a1420;color:#fff3ea;font:16px/1.55 system-ui,"Malgun Gothic",sans-serif;color-scheme:dark;word-break:keep-all}
+main{max-width:1080px;margin:auto;padding:26px 20px 60px}header{text-align:center;margin-bottom:26px}header img{width:min(300px,68vw);height:auto}h1{font-size:19px;margin:10px 0 2px}header p{margin:0;color:#e6cfd6;font-size:15px}a{color:#ffb3c3;text-underline-offset:4px}
+#top{display:grid;grid-template-columns:minmax(260px,390px) 1fr;gap:30px;align-items:start}#left{position:sticky;top:14px}
+figure{margin:0;position:relative;aspect-ratio:4/5;background:#1d0d16;border-radius:16px;overflow:hidden}figure img{width:100%;height:100%;display:block}#note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:#1d0d16cc}#note:empty{display:none}
+#cap{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:9px 0;color:#f0dde2}#cap a{flex:none}
+textarea{width:100%;height:78px;resize:none;background:#1d0d16;color:#ffe3e8;border:1px solid #74405a;border-radius:10px;padding:10px;font:13px/1.45 ui-monospace,Consolas,monospace;word-break:break-all}
+button{font:inherit;color:inherit;background:#40202f;border:1px solid #74405a;border-radius:10px;cursor:pointer;padding:9px 8px;min-height:44px}button:hover{border-color:#ff9db2}button[aria-pressed=true]{background:#c22a55;border-color:#ffa9b8;color:#fff}button:disabled{opacity:.38;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}.row{display:flex;gap:8px;margin-top:6px}.row button{flex:1}#copy{flex:2;background:#ffb3c3;border-color:#ffb3c3;color:#2a1420;font-weight:700}#msg{min-height:24px;font-size:14px;color:#ffb3c3;margin-top:4px}
+h2{font-size:17px;margin:24px 0 9px;color:#ffb3c3}h2:first-child{margin-top:0}.g{display:grid;gap:8px}#c{grid-template-columns:repeat(3,minmax(0,1fr))}#e{grid-template-columns:repeat(5,minmax(0,1fr))}#b{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g i{display:block;width:100%;border-radius:7px;margin-bottom:4px;background-repeat:no-repeat}#e i{aspect-ratio:1;background-image:url(faces.webp);background-size:2000% 200%}#b i{aspect-ratio:4/3;background-image:url(places.webp);background-size:500% 400%}#e button,#b button{display:flex;flex-direction:column;align-items:center;padding:5px;font-size:13px;line-height:1.35}#e span,#b span{display:block}.g b{color:#ffb3c3;font-weight:600;margin-right:4px}
+details{margin-top:30px;border-block:1px solid #5b3145;padding:14px 0}summary{cursor:pointer;color:#ffb3c3}footer{text-align:center;color:#cfb0bb;font-size:14px;margin-top:26px}
+@media(max-width:1000px){#e{grid-template-columns:repeat(5,minmax(0,1fr))}#b{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){main{padding:16px 13px 96px}#top{grid-template-columns:1fr;gap:20px}#left{position:static}figure{max-width:320px;margin:auto}#b{grid-template-columns:repeat(3,minmax(0,1fr))}#e{grid-template-columns:repeat(4,minmax(0,1fr))}.row{position:fixed;inset:auto 0 0;z-index:3;margin:0;padding:9px 13px calc(9px + env(safe-area-inset-bottom));background:#2a1420;border-top:1px solid #74405a}}
+</style>
+<main><header><img src="logo.webp" alt="커피 산댔더니 풀메하고 온 선배" width="656" height="247"><h1>이미지 코드 출력기</h1><p>모습 2벌, 표정 20종, 장소 20곳. 장면 800가지를 골라 쓰세요. <a href="intro.html">작품 소개 보기</a></p></header>
+<div id="top"><div id="left"><figure><img id="pv" alt=""><div id="note" role="status"></div></figure><div id="cap"><strong id="name"></strong><a id="open" target="_blank" rel="noopener">크게 보기</a></div>
+<textarea id="code" readonly spellcheck="false" aria-label="이미지 코드"></textarea><div class="row"><button id="copy">코드 복사</button><button id="url">주소만</button></div><div id="msg" role="status"></div></div>
+<div><h2>모습</h2><div class="g" id="c"></div><h2>표정 20종</h2><div class="g" id="e"></div><h2>장소 20곳</h2><div class="g" id="b"></div></div></div>
+<details><summary>채팅에 엉뚱한 배경이나 옷차림이 나왔나요?</summary><p>그 대사를 수정해서 원래 있던 이미지 줄을 지우고, 여기서 복사한 코드를 앞뒤가 빈 한 줄로 넣으세요. 다음 장면부터 봇이 그 배경을 이어 가기 쉬워집니다.</p></details>
+<footer>커피 산댔더니 풀메하고 온 선배 · 재미로시작한</footer></main>
+<script>
+const BASE="https://itimg.kr/4481/crk/coffee/scene.worker.js?",L={b:["실습실 밤", "실습실 낮", "학관 앞", "캠퍼스 낮", "캠퍼스 밤", "카페", "버스정류장", "학생식당", "강의실", "복도", "도서관", "후배 자취방", "선배 자취방", "밥집", "강변 밤", "골목 밤", "편의점 밤", "옥상 노을", "비 오는 정문", "공용 배경"],c:["배경만",...["노메이크업", "메이크업"]],e:["기본", "웃음", "부끄러움", "당황", "삐짐", "놀람", "서운함", "윙크", "화남", "걱정", "입 가린 웃음", "설렘", "졸림", "한숨", "의심", "손인사", "눈물", "진심", "얼굴 가림", "뒤돌아봄"]},K=["","A","B"],S={b:2,c:2,e:0};
+const z=n=>String(n).padStart(2,"0"),$=i=>document.getElementById(i);let url="",seq=0,timer,tc;
+for(const k of ["c","e","b"])L[k].forEach((t,i)=>{const n=document.createElement("button");
+if(k!=="c"){const p=document.createElement("i");if(k==="b")p.style.backgroundPosition=(i%5)/4*100+"% "+Math.floor(i/5)/3*100+"%";n.append(p)}
+const m=document.createElement("b");m.textContent=k==="c"?K[i]:z(i+1);const s=document.createElement("span");s.append(m,t);n.append(s);n.onclick=()=>{S[k]=i;draw()};$(k).append(n)});
+function draw(){
+for(const k in L)[...$(k).children].forEach((n,i)=>{n.setAttribute("aria-pressed",S[k]===i&&(k!=="e"||S.c>0));if(k==="e"){n.disabled=!S.c;n.firstChild.style.backgroundPosition=i/19*100+"% "+(S.c===2?100:0)+"%"}});
+const next=BASE+"b="+z(S.b+1)+(S.c?"&c="+K[S.c]+"&e="+z(S.e+1):"");if(next===url)return;url=next;
+const label=[L.b[S.b],...(S.c?[L.c[S.c],L.e[S.e]]:[])].join(" · ");$("code").value="![]("+url+")";$("open").href=url;$("name").textContent=label;$("msg").textContent="";
+const my=++seq;clearTimeout(timer);$("note").textContent="장면을 불러오는 중…";timer=setTimeout(()=>{const im=new Image();im.id="pv";im.alt=label;im.onload=()=>{if(my===seq){$("pv").replaceWith(im);$("note").textContent=""}};im.onerror=()=>{if(my===seq)$("note").textContent="장면을 불러오지 못했어요. 잠시 뒤 다시 골라 주세요."};im.src=url},120)}
+async function copy(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch{}a.remove()}
+if(ok){$("copy").textContent="복사했어요";clearTimeout(tc);tc=setTimeout(()=>$("copy").textContent="코드 복사",1400)}$("msg").textContent=ok?"복사했어요.":"복사가 막혔어요. 코드를 길게 눌러 직접 복사해 주세요.";if(!ok)$("code").select()}
+$("copy").onclick=()=>copy($("code").value);$("url").onclick=()=>copy(url);$("code").onclick=()=>$("code").select();draw();
+</script>
+</html>
